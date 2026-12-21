@@ -5,11 +5,11 @@ import { useTheme } from "next-themes";
 import {
   Bookmark,
   FileCheck2,
-  Landmark,
   Languages,
   Moon,
   Sun,
 } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 import { Lang } from "@/lib/types";
 import { UI_TEXT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -62,9 +62,7 @@ export default function Header({
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Landmark className="h-4 w-4" />
-          </div>
+          <BrandLogo className="h-9 w-9 shrink-0 rounded-lg shadow-xs" />
           <div>
             <div className="text-base font-bold leading-tight text-foreground sm:text-lg">
               {t.brandName}
