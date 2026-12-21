@@ -67,6 +67,16 @@ export const UI_TEXT: Record<
     faqs: { q: string; a: string }[];
     disclaimer: string;
     madeForIndia: string;
+    certGuideTitle: string;
+    certGuideSubtitle: string;
+    certGuideSearchPlaceholder: string;
+    certGuideOfficeLabel: string;
+    certGuideCategories: {
+      all: string;
+      certificates: string;
+      ration_id: string;
+      welfare_cards: string;
+    };
     incomePresets: { label: string; value: number }[];
     categories: Record<SchemeCategory | "all", string>;
     socialCategories: Record<SocialCategory, string>;
@@ -152,6 +162,17 @@ export const UI_TEXT: Record<
     disclaimer:
       "નોંધ: આ પોર્ટલ નાગરિકોની સરળતા અને માર્ગદર્શન માટે બનાવવામાં આવ્યું છે. અરજી કરતા પહેલાં હંમેશા સત્તાવાર સરકારી પોર્ટલ પર અદ્યતન નિયમો અને છેલ્લી તારીખની ખાતરી અવશ્ય કરવી.",
     madeForIndia: "ભારતના નાગરિકો માટે સરળ અને મફત યોજના માર્ગદર્શિકા",
+    certGuideTitle: "વિવિધ સરકારી યોજનાઓ અને દાખલાઓ માટે જરૂરી આધાર-પુરાવાની યાદી",
+    certGuideSubtitle:
+      "નોન-ક્રીમીલેયર, જાતિ, આવક, ડોમિસાઈલ, રેશનકાર્ડ, આધારકાર્ડ, માં અમૃતમ્, વયવંદના અને અન્નપૂર્ણા યોજના માટે કયા ડોક્યુમેન્ટ જોઈએ તે અહીં જુઓ.",
+    certGuideSearchPlaceholder: "દાખલો કે યોજના શોધો (દા.ત. આવક, જાતિ, રેશનકાર્ડ)...",
+    certGuideOfficeLabel: "ક્યાં જવાનું રહેશે:",
+    certGuideCategories: {
+      all: "બધા (૧૬)",
+      certificates: "દાખલાઓ (૭)",
+      ration_id: "રેશનકાર્ડ / આધાર (૪)",
+      welfare_cards: "સહાય અને કાર્ડ (૫)",
+    },
     incomePresets: [
       { label: "₹1.5 લાખથી ઓછી", value: 120000 },
       { label: "₹2.5 લાખથી ઓછી", value: 240000 },
@@ -282,6 +303,17 @@ export const UI_TEXT: Record<
     disclaimer:
       "नोट: यह पोर्टल नागरिकों की सुविधा और जानकारी के लिए बनाया गया है। आवेदन करने से पहले कृपया संबंधित आधिकारिक सरकारी वेबसाइट पर नवीनतम नियम और अंतिम तिथि अवश्य जांच लें।",
     madeForIndia: "भारत के नागरिकों के लिए सरल और मुफ़्त योजना गाइड",
+    certGuideTitle: "विभिन्न सरकारी योजनाओं और प्रमाण-पत्रों हेतु आवश्यक दस्तावेज़ सूची",
+    certGuideSubtitle:
+      "नॉन-क्रीमी लेयर, जाति, आय, निवास, राशन कार्ड, आधार कार्ड, माँ अमृतम और वृद्ध सहायता के लिए कौन-से कागज़ात चाहिए — यहाँ देखें।",
+    certGuideSearchPlaceholder: "प्रमाण-पत्र या योजना खोजें (जैसे आय, जाति, राशन)...",
+    certGuideOfficeLabel: "कहाँ आवेदन करें:",
+    certGuideCategories: {
+      all: "सभी (16)",
+      certificates: "प्रमाण-पत्र (7)",
+      ration_id: "राशन / आधार (4)",
+      welfare_cards: "सहायता व कार्ड (5)",
+    },
     incomePresets: [
       { label: "₹1.5 लाख से कम", value: 120000 },
       { label: "₹2.5 लाख से कम", value: 240000 },
@@ -412,6 +444,17 @@ export const UI_TEXT: Record<
     disclaimer:
       "Disclaimer: This portal is built for citizen guidance and awareness. Always verify the latest guidelines, eligibility rules, and deadlines on the official government portal before applying.",
     madeForIndia: "Simple, free scheme guidance built for Indian citizens",
+    certGuideTitle: "Required Documents Guide for Certificates, Ration Card & Welfare Schemes",
+    certGuideSubtitle:
+      "Quick checklist of exact documents needed for Non-Creamy Layer, Caste, Income, Domicile, Ration Card, Aadhaar, Maa Amrutam, Vay Vandana & Annapurna Yojana.",
+    certGuideSearchPlaceholder: "Search certificate or service (e.g. Income, Caste, Ration)...",
+    certGuideOfficeLabel: "Where to Apply:",
+    certGuideCategories: {
+      all: "All (16)",
+      certificates: "Certificates (7)",
+      ration_id: "Ration & Aadhaar (4)",
+      welfare_cards: "Welfare & Cards (5)",
+    },
     incomePresets: [
       { label: "Under ₹1.5 Lakh", value: 120000 },
       { label: "Under ₹2.5 Lakh", value: 240000 },

@@ -15,6 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import EligibilityCalculator from "./EligibilityCalculator";
+import CertificateDocsGuide from "./CertificateDocsGuide";
 import Header from "./Header";
 import MasterDocsModal from "./MasterDocsModal";
 import SchemeCard from "./SchemeCard";
@@ -377,6 +378,9 @@ export default function YojnaCheckerApp() {
             </Card>
           )}
         </section>
+
+        {/* Certificate & Document Guide (from 16-item reference table) */}
+        <CertificateDocsGuide lang={lang} />
 
         {/* FAQ / SEO Section */}
         <Card className="py-0">
