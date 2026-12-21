@@ -54,10 +54,8 @@ export default function SchemeCard({
 
   const deadlineBadgeClass =
     scheme.deadline.type === "urgent"
-      ? "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300"
-      : scheme.deadline.type === "soon"
-        ? "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300"
-        : "border-border bg-muted/60 text-foreground";
+      ? "border-red-500/30 bg-red-500/5 text-red-700 dark:text-red-300"
+      : "border-border bg-muted/40 text-foreground";
 
   return (
     <Card className="py-0 transition hover:border-foreground/25 hover:shadow-md">
@@ -120,12 +118,12 @@ export default function SchemeCard({
 
         {/* Key highlights grid */}
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-              <Gift className="h-3.5 w-3.5" />
+          <div className="rounded-xl border border-border bg-muted/40 p-3">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <Gift className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
               {t.benefitLabel}
             </div>
-            <div className="mt-1 text-sm font-semibold text-emerald-950 dark:text-emerald-100">
+            <div className="mt-1 text-sm font-semibold text-foreground">
               {scheme.benefit[lang]}
             </div>
           </div>

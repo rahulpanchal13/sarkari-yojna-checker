@@ -2,11 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CheckCircle2,
   FileX2,
   HelpCircle,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { evaluateSchemeEligibility } from "@/lib/eligibility";
 import { UI_TEXT } from "@/lib/i18n";
@@ -208,37 +206,26 @@ export default function YojnaCheckerApp() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-10">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-950 via-slate-900 to-[#132238] p-6 text-slate-50 shadow-xl sm:p-10">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-teal-500/10 blur-3xl" />
-          <div className="relative">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              {t.heroBadge}
-            </div>
+        {/* Clean Editorial Header */}
+        <section className="border-b border-border pb-6 pt-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="inline-block h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400" />
+            {t.heroBadge}
+          </div>
 
-            <h1 className="mt-4 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
-              {t.heroTitle}
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              {t.heroSubtitle}
-            </p>
+          <h1 className="mt-3 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+            {t.heroTitle}
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t.heroSubtitle}
+          </p>
 
-            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-slate-200 sm:text-sm">
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                {t.statSchemes}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
-                <CheckCircle2 className="h-4 w-4 text-amber-400" />
-                {t.statLanguages}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
-                <CheckCircle2 className="h-4 w-4 text-sky-400" />
-                {t.statFree}
-              </span>
-            </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
+            <span>{t.statSchemes}</span>
+            <span aria-hidden="true" className="text-border">•</span>
+            <span>{t.statLanguages}</span>
+            <span aria-hidden="true" className="text-border">•</span>
+            <span>{t.statFree}</span>
           </div>
         </section>
 

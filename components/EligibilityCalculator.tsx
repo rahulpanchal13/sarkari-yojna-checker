@@ -303,7 +303,7 @@ export default function EligibilityCalculator({
             type="button"
             size="lg"
             onClick={onSubmit}
-            className="w-full gap-2 bg-gradient-to-r from-amber-600 to-orange-600 font-bold text-white shadow-sm hover:from-amber-700 hover:to-orange-700 cursor-pointer sm:w-auto"
+            className="w-full gap-2 font-semibold cursor-pointer sm:w-auto"
           >
             <Search className="h-4 w-4" />
             {t.checkBtn}
