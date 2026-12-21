@@ -2,7 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import { Building2, FileSpreadsheet, Search } from "lucide-react";
-import { CERTIFICATE_GUIDES, CertCategory } from "@/lib/certificates";
+import {
+  CERTIFICATE_GUIDES,
+  CertCategory,
+  CertificateGuideItem,
+} from "@/lib/certificates";
 import { UI_TEXT } from "@/lib/i18n";
 import { Lang } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +16,7 @@ import { Input } from "@/components/ui/input";
 
 interface CertificateDocsGuideProps {
   lang: Lang;
+  guides?: CertificateGuideItem[];
 }
 
 const CATEGORIES: CertCategory[] = [
@@ -23,6 +28,7 @@ const CATEGORIES: CertCategory[] = [
 
 export default function CertificateDocsGuide({
   lang,
+  guides = CERTIFICATE_GUIDES,
 }: CertificateDocsGuideProps) {
   const [selectedCat, setSelectedCat] = useState<CertCategory>("all");
   const [query, setQuery] = useState("");
@@ -30,7 +36,7 @@ export default function CertificateDocsGuide({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CERTIFICATE_GUIDES.filter((item) => {
+    return guides.filter((item) => {
       if (selectedCat !== "all" && item.category !== selectedCat) return false;
       if (q) {
         const haystack = [
@@ -47,7 +53,7 @@ export default function CertificateDocsGuide({
       }
       return true;
     });
-  }, [selectedCat, query]);
+  }, [guides, selectedCat, query]);
 
   return (
     <section id="document-guide" className="space-y-5 scroll-mt-20">

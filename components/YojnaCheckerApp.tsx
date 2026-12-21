@@ -1,16 +1,27 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
+  Database,
   FileX2,
   HelpCircle,
   Search,
+  Settings,
 } from "lucide-react";
 import { evaluateSchemeEligibility } from "@/lib/eligibility";
 import { UI_TEXT } from "@/lib/i18n";
-import { CERTIFICATE_GUIDES } from "@/lib/certificates";
+import {
+  CERTIFICATE_GUIDES,
+  CertificateGuideItem,
+} from "@/lib/certificates";
+import {
+  DataSource,
+  fetchCertificateGuides,
+  fetchSchemes,
+} from "@/lib/data-service";
 import { DOCUMENTS_CATALOG, SCHEMES } from "@/lib/schemes";
-import { Lang, SchemeCategory, UserProfile } from "@/lib/types";
+import { Lang, Scheme, SchemeCategory, UserProfile } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -47,6 +58,10 @@ const CATEGORY_TABS: (SchemeCategory | "all")[] = [
 
 export default function YojnaCheckerApp() {
   const [lang, setLang] = useState<Lang>("gu");
+  const [schemes, setSchemes] = useState<Scheme[]>(SCHEMES);
+  const [guides, setGuides] =
+    useState<CertificateGuideItem[]>(CERTIFICATE_GUIDES);
+  const [dataSource, setDataSource] = useState<DataSource>("local");
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [viewTab, setViewTab] = useState<ViewTab>("eligible");
   const [selectedCategory, setSelectedCategory] = useState<
@@ -79,6 +94,26 @@ export default function YojnaCheckerApp() {
       }
     });
     return () => cancelAnimationFrame(frameId);
+  }, []);
+
+  // Fetch dynamic schemes & certificate guides from Supabase (falls back to local seed)
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchSchemes(), fetchCertificateGuides()]).then(
+      ([schemesRes, guidesRes]) => {
+        if (!active) return;
+        setSchemes(schemesRes.schemes);
+        setGuides(guidesRes.guides);
+        setDataSource(
+          schemesRes.source === "supabase" || guidesRes.source === "supabase"
+            ? "supabase"
+            : "local"
+        );
+      }
+    );
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleChangeLang = (nextLang: Lang) => {
@@ -119,16 +154,18 @@ export default function YojnaCheckerApp() {
   const t = UI_TEXT[lang];
 
   const evaluatedSchemes = useMemo(() => {
-    return SCHEMES.map((scheme) => ({
-      scheme,
-      eligibility: evaluateSchemeEligibility(scheme, profile),
-    })).sort((a, b) => {
-      if (a.eligibility.eligible !== b.eligibility.eligible) {
-        return a.eligibility.eligible ? -1 : 1;
-      }
-      return b.eligibility.matchScore - a.eligibility.matchScore;
-    });
-  }, [profile]);
+    return schemes
+      .map((scheme) => ({
+        scheme,
+        eligibility: evaluateSchemeEligibility(scheme, profile),
+      }))
+      .sort((a, b) => {
+        if (a.eligibility.eligible !== b.eligibility.eligible) {
+          return a.eligibility.eligible ? -1 : 1;
+        }
+        return b.eligibility.matchScore - a.eligibility.matchScore;
+      });
+  }, [schemes, profile]);
 
   const eligibleCount = useMemo(
     () => evaluatedSchemes.filter((item) => item.eligibility.eligible).length,
@@ -137,10 +174,10 @@ export default function YojnaCheckerApp() {
 
   const urgentSchemes = useMemo(
     () =>
-      SCHEMES.filter(
+      schemes.filter(
         (s) => s.deadline.type === "urgent" || s.deadline.type === "soon"
       ),
-    []
+    [schemes]
   );
 
   const filteredSchemes = useMemo(() => {
@@ -318,7 +355,7 @@ export default function YojnaCheckerApp() {
                 {t.resultsTitle} ({eligibleCount})
               </TabsTrigger>
               <TabsTrigger value="all" className="cursor-pointer text-xs sm:text-sm">
-                {t.allTab} ({SCHEMES.length})
+                {t.allTab} ({schemes.length})
               </TabsTrigger>
               <TabsTrigger value="closing" className="cursor-pointer text-xs sm:text-sm">
                 {t.closingSoonTab} ({urgentSchemes.length})
@@ -327,13 +364,13 @@ export default function YojnaCheckerApp() {
                 {t.savedTab} ({savedSchemes.length})
               </TabsTrigger>
               <TabsTrigger value="documents" className="cursor-pointer text-xs sm:text-sm">
-                {t.docGuideTab} ({CERTIFICATE_GUIDES.length})
+                {t.docGuideTab} ({guides.length})
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
           {viewTab === "documents" ? (
-            <CertificateDocsGuide lang={lang} />
+            <CertificateDocsGuide lang={lang} guides={guides} />
           ) : (
             <>
               {/* Category Filter Pills */}
@@ -430,6 +467,20 @@ export default function YojnaCheckerApp() {
           <p className="mx-auto max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {t.disclaimer}
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <Database className="h-3.5 w-3.5 text-primary" />
+              {dataSource === "supabase" ? "Live Supabase DB" : "Local Seed Mode"}
+            </span>
+            <span>•</span>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+            >
+              <Settings className="h-3.5 w-3.5" />
+              Admin Panel
+            </Link>
+          </div>
         </div>
       </footer>
 
