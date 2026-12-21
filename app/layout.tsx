@@ -8,7 +8,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
 const notoGujarati = Noto_Sans_Gujarati({
   variable: "--font-gujarati",
@@ -61,13 +61,13 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "h-full antialiased",
+        geist.variable,
         notoGujarati.variable,
         notoDevanagari.variable,
-        "font-sans",
-        geist.variable
+        "font-sans"
       )}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground text-sm leading-relaxed sm:text-[15px]">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

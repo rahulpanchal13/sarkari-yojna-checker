@@ -218,7 +218,7 @@ export default function YojnaCheckerApp() {
               {t.heroBadge}
             </div>
 
-            <h1 className="mt-4 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-4 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
               {t.heroTitle}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -273,13 +273,11 @@ export default function YojnaCheckerApp() {
         <section ref={resultsRef} className="space-y-5 scroll-mt-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-xl font-extrabold text-foreground sm:text-2xl">
+              <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {viewTab === "eligible" ? t.resultsTitle : t.allSchemesTitle}
               </h2>
               <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                <strong className="text-base font-extrabold">
-                  {eligibleCount}
-                </strong>{" "}
+                <strong className="font-bold">{eligibleCount}</strong>{" "}
                 {t.eligibleCount}
               </p>
             </div>
@@ -380,7 +378,7 @@ export default function YojnaCheckerApp() {
         {/* FAQ / SEO Section */}
         <Card className="py-0">
           <CardContent className="p-6 sm:p-8">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground sm:text-xl">
               <HelpCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
               {t.faqTitle}
             </h2>
@@ -407,7 +405,7 @@ export default function YojnaCheckerApp() {
           <p className="text-xs font-semibold text-foreground/80">
             {t.madeForIndia}
           </p>
-          <p className="mx-auto max-w-3xl text-[11px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto max-w-3xl text-xs leading-relaxed text-muted-foreground">
             {t.disclaimer}
           </p>
         </div>

@@ -121,21 +121,21 @@ export default function SchemeCard({
         {/* Key highlights grid */}
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 p-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
               <Gift className="h-3.5 w-3.5" />
               {t.benefitLabel}
             </div>
-            <div className="mt-1 text-xs font-bold text-emerald-950 dark:text-emerald-100 sm:text-sm">
+            <div className="mt-1 text-sm font-semibold text-emerald-950 dark:text-emerald-100">
               {scheme.benefit[lang]}
             </div>
           </div>
 
           <div className={`rounded-xl border p-3 ${deadlineBadgeClass}`}>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide">
               <CalendarClock className="h-3.5 w-3.5" />
               {t.lastDateLabel} • {t.deadlineTypes[scheme.deadline.type]}
             </div>
-            <div className="mt-1 text-xs font-bold sm:text-sm">
+            <div className="mt-1 text-sm font-semibold">
               {scheme.deadline.dateLabel[lang]}
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function SchemeCard({
                       />
                       <div>
                         <div
-                          className={`text-xs font-bold ${
+                          className={`text-xs font-semibold sm:text-sm ${
                             isChecked
                               ? "text-emerald-700 dark:text-emerald-300 line-through"
                               : "text-foreground"
@@ -240,7 +240,7 @@ export default function SchemeCard({
                         >
                           {doc.name[lang]}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-muted-foreground">
+                        <div className="mt-0.5 text-xs text-muted-foreground">
                           {doc.whereToGet[lang]}
                         </div>
                       </div>
@@ -256,10 +256,10 @@ export default function SchemeCard({
                 <ListChecks className="h-4 w-4 text-orange-600 dark:text-orange-400" />
                 {t.howToApplyLabel}
               </h4>
-              <ol className="space-y-1.5 rounded-xl border border-border bg-muted/40 p-3.5 text-xs text-foreground/90 sm:text-sm">
+              <ol className="space-y-2 rounded-xl border border-border bg-muted/40 p-3.5 text-xs text-foreground/90 sm:text-sm">
                 {scheme.steps[lang].map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                       {idx + 1}
                     </span>
                     <span>{step}</span>

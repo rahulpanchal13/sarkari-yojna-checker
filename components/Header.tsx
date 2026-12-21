@@ -81,7 +81,7 @@ export default function Header({
           >
             <FileCheck2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <span className="hidden md:inline">{t.masterDocsTitle}</span>
-            <Badge className="bg-emerald-600 text-white hover:bg-emerald-600 px-1.5 py-0 text-[11px]">
+            <Badge className="bg-emerald-600 text-white hover:bg-emerald-600 px-1.5 py-0 text-xs">
               {checkedDocsCount}/{totalDocsCount}
             </Badge>
           </Button>
@@ -95,7 +95,7 @@ export default function Header({
           >
             <Bookmark className="h-4 w-4 text-orange-600 dark:text-orange-400" />
             <span className="hidden sm:inline">{t.savedTab}</span>
-            <Badge variant="secondary" className="px-1.5 py-0 text-[11px]">
+            <Badge variant="secondary" className="px-1.5 py-0 text-xs">
               {savedCount}
             </Badge>
           </Button>
