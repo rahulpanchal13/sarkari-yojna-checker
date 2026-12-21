@@ -1,10 +1,19 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Circle, FileText, X } from "lucide-react";
+import { FileText } from "lucide-react";
 import { DOCUMENTS_CATALOG } from "@/lib/schemes";
 import { Lang } from "@/lib/types";
 import { UI_TEXT } from "@/lib/i18n";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
 
 interface MasterDocsModalProps {
   isOpen: boolean;
@@ -21,79 +30,71 @@ export default function MasterDocsModal({
   checkedDocs,
   onToggleDoc,
 }: MasterDocsModalProps) {
-  if (!isOpen) return null;
-
   const t = UI_TEXT[lang];
   const allDocs = Object.values(DOCUMENTS_CATALOG);
   const readyCount = allDocs.filter((d) => checkedDocs[d.id]).length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
-      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 p-5">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[88vh] max-w-2xl flex flex-col p-0 overflow-hidden">
+        <DialogHeader className="border-b border-border p-5 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
               <FileText className="h-5 w-5" />
             </div>
-            <div>
-              <h3 className="text-lg font-bold text-slate-900">
-                {t.masterDocsTitle} ({readyCount}/{allDocs.length})
-              </h3>
-              <p className="text-xs text-slate-500">{t.masterDocsSubtitle}</p>
+            <div className="space-y-1 text-left">
+              <DialogTitle className="flex items-center gap-2 text-lg font-bold">
+                {t.masterDocsTitle}
+                <Badge variant="secondary">
+                  {readyCount}/{allDocs.length}
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-xs">
+                {t.masterDocsSubtitle}
+              </DialogDescription>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+        </DialogHeader>
 
         <div className="overflow-y-auto p-5 space-y-2.5">
           {allDocs.map((doc) => {
             const isChecked = !!checkedDocs[doc.id];
             return (
-              <button
+              <label
                 key={doc.id}
-                type="button"
-                onClick={() => onToggleDoc(doc.id)}
                 className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition cursor-pointer ${
                   isChecked
-                    ? "border-emerald-300 bg-emerald-50/70"
-                    : "border-slate-200 bg-white hover:bg-slate-50"
+                    ? "border-emerald-500/40 bg-emerald-500/10"
+                    : "border-border bg-card hover:bg-accent/50"
                 }`}
               >
-                {isChecked ? (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-                ) : (
-                  <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-300" />
-                )}
+                <Checkbox
+                  checked={isChecked}
+                  onCheckedChange={() => onToggleDoc(doc.id)}
+                  className="mt-0.5"
+                />
                 <div className="flex-1">
                   <div
                     className={`text-sm font-bold ${
                       isChecked
-                        ? "text-emerald-950 line-through"
-                        : "text-slate-900"
+                        ? "text-emerald-700 dark:text-emerald-300 line-through"
+                        : "text-foreground"
                     }`}
                   >
                     {doc.name[lang]}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-600">
+                  <div className="mt-0.5 text-xs text-muted-foreground">
+                    <span className="font-semibold text-foreground/80">
                       {t.whereToGetDoc}
                     </span>{" "}
                     {doc.whereToGet[lang]}
                   </div>
                 </div>
-              </button>
+              </label>
             );
           })}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

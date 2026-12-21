@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import {
-  Plus_Jakarta_Sans,
+  Geist,
   Noto_Sans_Gujarati,
   Noto_Sans_Devanagari,
 } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const notoGujarati = Noto_Sans_Gujarati({
   variable: "--font-gujarati",
@@ -60,10 +58,24 @@ export default function RootLayout({
   return (
     <html
       lang="gu"
-      className={`${plusJakarta.variable} ${notoGujarati.variable} ${notoDevanagari.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={cn(
+        "h-full antialiased",
+        notoGujarati.variable,
+        notoDevanagari.variable,
+        "font-sans",
+        geist.variable
+      )}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-slate-900">
-        {children}
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

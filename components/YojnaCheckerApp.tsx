@@ -12,6 +12,10 @@ import { evaluateSchemeEligibility } from "@/lib/eligibility";
 import { UI_TEXT } from "@/lib/i18n";
 import { DOCUMENTS_CATALOG, SCHEMES } from "@/lib/schemes";
 import { Lang, SchemeCategory, UserProfile } from "@/lib/types";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import EligibilityCalculator from "./EligibilityCalculator";
 import Header from "./Header";
 import MasterDocsModal from "./MasterDocsModal";
@@ -55,7 +59,6 @@ export default function YojnaCheckerApp() {
 
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  // Hydrate persisted state from localStorage after mount
   useEffect(() => {
     const frameId = requestAnimationFrame(() => {
       try {
@@ -187,7 +190,7 @@ export default function YojnaCheckerApp() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header
         lang={lang}
         onChangeLang={handleChangeLang}
@@ -206,7 +209,7 @@ export default function YojnaCheckerApp() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-10">
         {/* Hero */}
-        <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-lg sm:p-10">
+        <section className="rounded-3xl border border-border bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-lg dark:from-card dark:via-muted/40 dark:to-card sm:p-10">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-300">
             <Sparkles className="h-3.5 w-3.5" />
             {t.heroBadge}
@@ -266,10 +269,10 @@ export default function YojnaCheckerApp() {
         <section ref={resultsRef} className="space-y-5 scroll-mt-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold text-foreground sm:text-2xl">
                 {viewTab === "eligible" ? t.resultsTitle : t.allSchemesTitle}
               </h2>
-              <p className="mt-1 text-sm font-medium text-emerald-700">
+              <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                 <strong className="text-base font-extrabold">
                   {eligibleCount}
                 </strong>{" "}
@@ -279,60 +282,55 @@ export default function YojnaCheckerApp() {
 
             {/* Search bar */}
             <div className="relative w-full sm:w-80">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                className="pl-9"
               />
             </div>
           </div>
 
-          {/* View Mode Tabs */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
-            {(
-              [
-                { id: "eligible", label: `${t.resultsTitle} (${eligibleCount})` },
-                { id: "all", label: `${t.allTab} (${SCHEMES.length})` },
-                {
-                  id: "closing",
-                  label: `${t.closingSoonTab} (${urgentSchemes.length})`,
-                },
-                { id: "saved", label: `${t.savedTab} (${savedSchemes.length})` },
-              ] as { id: ViewTab; label: string }[]
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setViewTab(tab.id)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer sm:text-sm ${
-                  viewTab === tab.id
-                    ? "bg-slate-900 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          {/* shadcn View Mode Tabs */}
+          <Tabs
+            value={viewTab}
+            onValueChange={(val) => setViewTab(val as ViewTab)}
+          >
+            <TabsList className="h-auto flex-wrap justify-start gap-1 bg-muted/70 p-1">
+              <TabsTrigger value="eligible" className="cursor-pointer text-xs sm:text-sm">
+                {t.resultsTitle} ({eligibleCount})
+              </TabsTrigger>
+              <TabsTrigger value="all" className="cursor-pointer text-xs sm:text-sm">
+                {t.allTab} ({SCHEMES.length})
+              </TabsTrigger>
+              <TabsTrigger value="closing" className="cursor-pointer text-xs sm:text-sm">
+                {t.closingSoonTab} ({urgentSchemes.length})
+              </TabsTrigger>
+              <TabsTrigger value="saved" className="cursor-pointer text-xs sm:text-sm">
+                {t.savedTab} ({savedSchemes.length})
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {CATEGORY_TABS.map((cat) => (
-              <button
+              <Button
                 key={cat}
                 type="button"
+                size="xs"
+                variant={selectedCategory === cat ? "default" : "outline"}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                className={`rounded-full px-3.5 py-1.5 cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-orange-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-orange-300 hover:text-slate-900"
+                    ? "bg-orange-600 text-white hover:bg-orange-700"
+                    : ""
                 }`}
               >
                 {t.categories[cat]}
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -353,56 +351,63 @@ export default function YojnaCheckerApp() {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <FileX2 className="mx-auto h-10 w-10 text-slate-400" />
-              <h3 className="mt-3 text-base font-bold text-slate-900">
-                {t.noResultsTitle}
-              </h3>
-              <p className="mt-1 text-sm text-slate-500">{t.noResultsDesc}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setViewTab("all");
-                  setSelectedCategory("all");
-                  setSearchQuery("");
-                }}
-                className="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 cursor-pointer"
-              >
-                {t.allTab}
-              </button>
-            </div>
+            <Card className="border-dashed py-10 text-center">
+              <CardContent className="flex flex-col items-center">
+                <FileX2 className="h-10 w-10 text-muted-foreground" />
+                <h3 className="mt-3 text-base font-bold text-foreground">
+                  {t.noResultsTitle}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {t.noResultsDesc}
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => {
+                    setViewTab("all");
+                    setSelectedCategory("all");
+                    setSearchQuery("");
+                  }}
+                  className="mt-4 cursor-pointer"
+                >
+                  {t.allTab}
+                </Button>
+              </CardContent>
+            </Card>
           )}
         </section>
 
         {/* FAQ / SEO Section */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 sm:text-xl">
-            <HelpCircle className="h-5 w-5 text-orange-600" />
-            {t.faqTitle}
-          </h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {t.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-slate-100 bg-slate-50 p-4"
-              >
-                <h3 className="text-sm font-bold text-slate-900">{faq.q}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {faq.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Card className="py-0">
+          <CardContent className="p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-foreground sm:text-xl">
+              <HelpCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
+              {t.faqTitle}
+            </h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {t.faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-border bg-muted/40 p-4"
+                >
+                  <h3 className="text-sm font-bold text-foreground">{faq.q}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-6">
+      <footer className="border-t border-border bg-card py-6">
         <div className="mx-auto max-w-6xl space-y-2 px-4 text-center">
-          <p className="text-xs font-semibold text-slate-700">
+          <p className="text-xs font-semibold text-foreground/80">
             {t.madeForIndia}
           </p>
-          <p className="mx-auto max-w-3xl text-[11px] leading-relaxed text-slate-500">
+          <p className="mx-auto max-w-3xl text-[11px] leading-relaxed text-muted-foreground">
             {t.disclaimer}
           </p>
         </div>
