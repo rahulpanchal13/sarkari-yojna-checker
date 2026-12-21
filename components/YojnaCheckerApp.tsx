@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { evaluateSchemeEligibility } from "@/lib/eligibility";
 import { UI_TEXT } from "@/lib/i18n";
+import { CERTIFICATE_GUIDES } from "@/lib/certificates";
 import { DOCUMENTS_CATALOG, SCHEMES } from "@/lib/schemes";
 import { Lang, SchemeCategory, UserProfile } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,7 @@ const DEFAULT_PROFILE: UserProfile = {
   isDivyang: false,
 };
 
-type ViewTab = "eligible" | "all" | "closing" | "saved";
+type ViewTab = "eligible" | "all" | "closing" | "saved" | "documents";
 
 const CATEGORY_TABS: (SchemeCategory | "all")[] = [
   "all",
@@ -273,30 +274,38 @@ export default function YojnaCheckerApp() {
           }}
         />
 
-        {/* Results Section */}
+        {/* Results & Document Guide Section */}
         <section ref={resultsRef} className="space-y-5 scroll-mt-20">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                {viewTab === "eligible" ? t.resultsTitle : t.allSchemesTitle}
+                {viewTab === "eligible"
+                  ? t.resultsTitle
+                  : viewTab === "documents"
+                    ? t.docGuideTab
+                    : t.allSchemesTitle}
               </h2>
-              <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                <strong className="font-bold">{eligibleCount}</strong>{" "}
-                {t.eligibleCount}
-              </p>
+              {viewTab !== "documents" && (
+                <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                  <strong className="font-bold">{eligibleCount}</strong>{" "}
+                  {t.eligibleCount}
+                </p>
+              )}
             </div>
 
-            {/* Search bar */}
-            <div className="relative w-full sm:w-80">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                className="pl-9"
-              />
-            </div>
+            {/* Search bar (for scheme tabs) */}
+            {viewTab !== "documents" && (
+              <div className="relative w-full sm:w-80">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.searchPlaceholder}
+                  className="pl-9"
+                />
+              </div>
+            )}
           </div>
 
           {/* shadcn View Mode Tabs */}
@@ -317,70 +326,76 @@ export default function YojnaCheckerApp() {
               <TabsTrigger value="saved" className="cursor-pointer text-xs sm:text-sm">
                 {t.savedTab} ({savedSchemes.length})
               </TabsTrigger>
+              <TabsTrigger value="documents" className="cursor-pointer text-xs sm:text-sm">
+                {t.docGuideTab} ({CERTIFICATE_GUIDES.length})
+              </TabsTrigger>
             </TabsList>
           </Tabs>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {CATEGORY_TABS.map((cat) => (
-              <Button
-                key={cat}
-                type="button"
-                size="xs"
-                variant={selectedCategory === cat ? "default" : "outline"}
-                onClick={() => setSelectedCategory(cat)}
-                className="rounded-full px-3.5 py-1.5 cursor-pointer"
-              >
-                {t.categories[cat]}
-              </Button>
-            ))}
-          </div>
-
-          {/* Scheme Cards Grid */}
-          {filteredSchemes.length > 0 ? (
-            <div className="grid items-start gap-5 lg:grid-cols-2">
-              {filteredSchemes.map(({ scheme, eligibility }) => (
-                <SchemeCard
-                  key={scheme.id}
-                  scheme={scheme}
-                  lang={lang}
-                  eligibility={eligibility}
-                  checkedDocs={checkedDocs}
-                  onToggleDoc={handleToggleDoc}
-                  isSaved={savedSchemes.includes(scheme.id)}
-                  onToggleSave={handleToggleSave}
-                />
-              ))}
-            </div>
+          {viewTab === "documents" ? (
+            <CertificateDocsGuide lang={lang} />
           ) : (
-            <Card className="border-dashed py-10 text-center">
-              <CardContent className="flex flex-col items-center">
-                <FileX2 className="h-10 w-10 text-muted-foreground" />
-                <h3 className="mt-3 text-base font-bold text-foreground">
-                  {t.noResultsTitle}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t.noResultsDesc}
-                </p>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => {
-                    setViewTab("all");
-                    setSelectedCategory("all");
-                    setSearchQuery("");
-                  }}
-                  className="mt-4 cursor-pointer"
-                >
-                  {t.allTab}
-                </Button>
-              </CardContent>
-            </Card>
+            <>
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap gap-2">
+                {CATEGORY_TABS.map((cat) => (
+                  <Button
+                    key={cat}
+                    type="button"
+                    size="xs"
+                    variant={selectedCategory === cat ? "default" : "outline"}
+                    onClick={() => setSelectedCategory(cat)}
+                    className="rounded-full px-3.5 py-1.5 cursor-pointer"
+                  >
+                    {t.categories[cat]}
+                  </Button>
+                ))}
+              </div>
+
+              {/* Scheme Cards Grid */}
+              {filteredSchemes.length > 0 ? (
+                <div className="grid items-start gap-5 lg:grid-cols-2">
+                  {filteredSchemes.map(({ scheme, eligibility }) => (
+                    <SchemeCard
+                      key={scheme.id}
+                      scheme={scheme}
+                      lang={lang}
+                      eligibility={eligibility}
+                      checkedDocs={checkedDocs}
+                      onToggleDoc={handleToggleDoc}
+                      isSaved={savedSchemes.includes(scheme.id)}
+                      onToggleSave={handleToggleSave}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <Card className="border-dashed py-10 text-center">
+                  <CardContent className="flex flex-col items-center">
+                    <FileX2 className="h-10 w-10 text-muted-foreground" />
+                    <h3 className="mt-3 text-base font-bold text-foreground">
+                      {t.noResultsTitle}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {t.noResultsDesc}
+                    </p>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => {
+                        setViewTab("all");
+                        setSelectedCategory("all");
+                        setSearchQuery("");
+                      }}
+                      className="mt-4 cursor-pointer"
+                    >
+                      {t.allTab}
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+            </>
           )}
         </section>
-
-        {/* Certificate & Document Guide (from 16-item reference table) */}
-        <CertificateDocsGuide lang={lang} />
 
         {/* FAQ / SEO Section */}
         <Card className="py-0">

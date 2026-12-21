@@ -38,6 +38,7 @@ export const UI_TEXT: Record<
     savedTab: string;
     closingSoonTab: string;
     allTab: string;
+    docGuideTab: string;
     eligibleBadge: string;
     partialBadge: string;
     centralGovt: string;
@@ -116,6 +117,7 @@ export const UI_TEXT: Record<
     savedTab: "સેવ કરેલી",
     closingSoonTab: "છેલ્લી તારીખ નજીક",
     allTab: "બધી યોજનાઓ",
+    docGuideTab: "દાખલા અને ડોક્યુમેન્ટ",
     eligibleBadge: "તમે પાત્ર છો",
     partialBadge: "શરતો લાગુ",
     centralGovt: "કેન્દ્ર સરકાર",
@@ -257,6 +259,7 @@ export const UI_TEXT: Record<
     savedTab: "सेव की गई",
     closingSoonTab: "अंतिम तिथि नज़दीक",
     allTab: "सभी योजनाएं",
+    docGuideTab: "प्रमाण-पत्र व दस्तावेज़",
     eligibleBadge: "आप पात्र हैं",
     partialBadge: "शर्तें लागू",
     centralGovt: "केंद्र सरकार",
@@ -398,6 +401,7 @@ export const UI_TEXT: Record<
     savedTab: "Saved",
     closingSoonTab: "Closing Soon",
     allTab: "All Schemes",
+    docGuideTab: "Document Guide",
     eligibleBadge: "Eligible",
     partialBadge: "Check Conditions",
     centralGovt: "Central Govt",
