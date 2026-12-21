@@ -283,7 +283,7 @@ export default function SchemeCard({
                 className={buttonVariants({
                   size: "sm",
                   className:
-                    "shrink-0 gap-1.5 bg-amber-600 font-bold text-white hover:bg-amber-700",
+                    "shrink-0 gap-1.5 bg-primary font-bold text-primary-foreground hover:bg-primary/90",
                 })}
               >
                 {t.applyOnlineBtn}
