@@ -22,38 +22,45 @@ export default function UrgentAlertsBanner({
   const t = UI_TEXT[lang];
   if (urgentSchemes.length === 0) return null;
 
+  // Duplicate list once so the marquee loops seamlessly at -50%
+  const marqueeItems = [...urgentSchemes, ...urgentSchemes];
+
   return (
-    <Card className="border-l-4 border-l-amber-600 py-0 shadow-none">
-      <CardContent className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300">
+    <Card className="overflow-hidden border-l-4 border-l-primary py-0 shadow-xs">
+      <CardContent className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center">
+        {/* Left label */}
+        <div className="flex shrink-0 items-center gap-2.5">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <BellRing className="h-4 w-4" />
           </div>
-          <div>
-            <h2 className="text-sm font-bold text-foreground sm:text-base">
-              {t.urgentAlertTitle}
-            </h2>
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              {t.urgentAlertSubtitle}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {urgentSchemes.map((s) => (
-                <Badge
-                  key={s.id}
-                  variant="secondary"
-                  className="gap-1.5 font-normal"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-                  <span>{s.title[lang].split("(")[0].trim()} —</span>
-                  <strong className="font-semibold text-red-600 dark:text-red-400">
-                    {s.deadline.dateLabel[lang]}
-                  </strong>
-                </Badge>
-              ))}
-            </div>
+          <span className="text-xs font-bold text-foreground sm:text-sm">
+            {t.urgentAlertTitle}
+          </span>
+        </div>
+
+        {/* Continuous Marquee Track (pauses on hover) */}
+        <div
+          className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]"
+          aria-label={t.urgentAlertTitle}
+        >
+          <div className="animate-marquee items-center gap-3">
+            {marqueeItems.map((s, idx) => (
+              <Badge
+                key={`${s.id}-${idx}`}
+                variant="secondary"
+                className="shrink-0 gap-1.5 whitespace-nowrap px-3 py-1 font-normal"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                <span>{s.title[lang].split("(")[0].trim()} —</span>
+                <strong className="font-semibold text-red-600 dark:text-red-400">
+                  {s.deadline.dateLabel[lang]}
+                </strong>
+              </Badge>
+            ))}
           </div>
         </div>
 
+        {/* Right CTA */}
         <Button
           type="button"
           variant="outline"
