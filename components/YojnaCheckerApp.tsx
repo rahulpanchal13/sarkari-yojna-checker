@@ -209,32 +209,36 @@ export default function YojnaCheckerApp() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-10">
         {/* Hero */}
-        <section className="rounded-3xl border border-border bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-lg dark:from-card dark:via-muted/40 dark:to-card sm:p-10">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/15 px-3 py-1 text-xs font-semibold text-orange-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            {t.heroBadge}
-          </div>
+        <section className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-gradient-to-br from-slate-950 via-slate-900 to-[#132238] p-6 text-slate-50 shadow-xl sm:p-10">
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-teal-500/10 blur-3xl" />
+          <div className="relative">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              {t.heroBadge}
+            </div>
 
-          <h1 className="mt-4 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            {t.heroTitle}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {t.heroSubtitle}
-          </p>
+            <h1 className="mt-4 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+              {t.heroTitle}
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              {t.heroSubtitle}
+            </p>
 
-          <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-slate-200 sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              {t.statSchemes}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5">
-              <CheckCircle2 className="h-4 w-4 text-orange-400" />
-              {t.statLanguages}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5">
-              <CheckCircle2 className="h-4 w-4 text-sky-400" />
-              {t.statFree}
-            </span>
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-slate-200 sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                {t.statSchemes}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
+                <CheckCircle2 className="h-4 w-4 text-amber-400" />
+                {t.statLanguages}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/10 px-3 py-1.5 backdrop-blur-xs">
+                <CheckCircle2 className="h-4 w-4 text-sky-400" />
+                {t.statFree}
+              </span>
+            </div>
           </div>
         </section>
 
@@ -323,11 +327,7 @@ export default function YojnaCheckerApp() {
                 size="xs"
                 variant={selectedCategory === cat ? "default" : "outline"}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-3.5 py-1.5 cursor-pointer ${
-                  selectedCategory === cat
-                    ? "bg-orange-600 text-white hover:bg-orange-700"
-                    : ""
-                }`}
+                className="rounded-full px-3.5 py-1.5 cursor-pointer"
               >
                 {t.categories[cat]}
               </Button>

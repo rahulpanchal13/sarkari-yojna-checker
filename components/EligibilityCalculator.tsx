@@ -147,11 +147,7 @@ export default function EligibilityCalculator({
                   size="xs"
                   variant={profile.age === presetAge ? "default" : "outline"}
                   onClick={() => update("age", presetAge)}
-                  className={
-                    profile.age === presetAge
-                      ? "bg-orange-600 text-white hover:bg-orange-700 cursor-pointer"
-                      : "cursor-pointer"
-                  }
+                  className="cursor-pointer"
                 >
                   {presetAge} {t.ageUnit}
                 </Button>
@@ -179,11 +175,7 @@ export default function EligibilityCalculator({
                   size="xs"
                   variant={profile.income === preset.value ? "default" : "outline"}
                   onClick={() => update("income", preset.value)}
-                  className={
-                    profile.income === preset.value
-                      ? "bg-orange-600 text-white hover:bg-orange-700 cursor-pointer"
-                      : "cursor-pointer"
-                  }
+                  className="cursor-pointer"
                 >
                   {preset.label}
                 </Button>
@@ -311,7 +303,7 @@ export default function EligibilityCalculator({
             type="button"
             size="lg"
             onClick={onSubmit}
-            className="w-full gap-2 bg-gradient-to-r from-orange-600 to-amber-600 font-bold text-white hover:from-orange-700 hover:to-amber-700 cursor-pointer sm:w-auto"
+            className="w-full gap-2 bg-gradient-to-r from-amber-600 to-orange-600 font-bold text-white shadow-sm hover:from-amber-700 hover:to-orange-700 cursor-pointer sm:w-auto"
           >
             <Search className="h-4 w-4" />
             {t.checkBtn}

@@ -23,10 +23,10 @@ export default function UrgentAlertsBanner({
   if (urgentSchemes.length === 0) return null;
 
   return (
-    <Card className="border-amber-500/40 bg-amber-500/10 py-0 shadow-xs">
+    <Card className="border-amber-500/30 bg-amber-50/70 py-0 shadow-xs dark:bg-amber-950/20">
       <CardContent className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-600 text-white shadow-xs">
             <BellRing className="h-5 w-5" />
           </div>
           <div>

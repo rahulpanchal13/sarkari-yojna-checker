@@ -187,7 +187,7 @@ export default function SchemeCard({
               variant: "outline",
               size: "sm",
               className:
-                "gap-1.5 border-orange-500/30 bg-orange-500/10 text-orange-700 hover:bg-orange-500/20 dark:text-orange-300",
+                "gap-1.5 border-amber-500/30 bg-amber-500/10 text-amber-800 hover:bg-amber-500/20 dark:text-amber-300",
             })}
           >
             <span>{scheme.applyPortalName}</span>
@@ -285,7 +285,7 @@ export default function SchemeCard({
                 className={buttonVariants({
                   size: "sm",
                   className:
-                    "shrink-0 gap-1.5 bg-orange-600 font-bold text-white hover:bg-orange-700",
+                    "shrink-0 gap-1.5 bg-amber-600 font-bold text-white hover:bg-amber-700",
                 })}
               >
                 {t.applyOnlineBtn}
