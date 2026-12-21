@@ -15,12 +15,15 @@ import { UI_TEXT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface HeaderProps {
   lang: Lang;
@@ -32,10 +35,10 @@ interface HeaderProps {
   onSelectSavedTab: () => void;
 }
 
-const LANG_OPTIONS: { code: Lang; label: string }[] = [
-  { code: "gu", label: "ગુજરાતી" },
-  { code: "hi", label: "हिन्दी" },
-  { code: "en", label: "English" },
+const LANG_OPTIONS: { code: Lang; label: string; short: string }[] = [
+  { code: "gu", label: "ગુજરાતી (Gujarati)", short: "ગુજરાતી" },
+  { code: "hi", label: "हिन्दी (Hindi)", short: "हिन्दी" },
+  { code: "en", label: "English", short: "English" },
 ];
 
 export default function Header({
@@ -49,6 +52,7 @@ export default function Header({
 }: HeaderProps) {
   const t = UI_TEXT[lang];
   const { resolvedTheme, setTheme } = useTheme();
+  const currentLang = LANG_OPTIONS.find((opt) => opt.code === lang);
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -100,30 +104,41 @@ export default function Header({
             </Badge>
           </Button>
 
-          {/* shadcn/ui Language Dropdown */}
-          <Select
-            value={lang}
-            onValueChange={(val) => onChangeLang(val as Lang)}
-          >
-            <SelectTrigger
-              aria-label="Select Language"
-              className="h-8 w-[124px] gap-1.5 text-xs font-semibold cursor-pointer"
+          {/* shadcn/ui Language Selector Dropdown Menu */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5 cursor-pointer"
+                />
+              }
             >
-              <Languages className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent align="end">
-              {LANG_OPTIONS.map((opt) => (
-                <SelectItem
-                  key={opt.code}
-                  value={opt.code}
-                  className="text-xs font-medium cursor-pointer"
+              <Languages aria-hidden="true" className="h-4 w-4" />
+              <span>{currentLang?.short ?? "Language"}</span>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Select Language</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuRadioGroup
+                  value={lang}
+                  onValueChange={(val) => onChangeLang(val as Lang)}
                 >
-                  {opt.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+                  {LANG_OPTIONS.map((opt) => (
+                    <DropdownMenuRadioItem
+                      key={opt.code}
+                      value={opt.code}
+                      className="cursor-pointer"
+                    >
+                      {opt.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Dark / Light Mode Toggle */}
           <Button
