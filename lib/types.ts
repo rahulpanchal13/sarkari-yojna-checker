@@ -64,6 +64,7 @@ export interface Scheme {
   deadline: {
     type: DeadlineType;
     dateLabel: LocalizedText;
+    startDateISO?: string;
     lastDateISO?: string;
   };
 }

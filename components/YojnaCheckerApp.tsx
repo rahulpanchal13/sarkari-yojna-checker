@@ -19,6 +19,7 @@ import {
   DataSource,
   fetchCertificateGuides,
   fetchSchemes,
+  isSchemeCurrentlyActive,
 } from "@/lib/data-service";
 import { DOCUMENTS_CATALOG, SCHEMES } from "@/lib/schemes";
 import { Lang, Scheme, SchemeCategory, UserProfile } from "@/lib/types";
@@ -58,7 +59,9 @@ const CATEGORY_TABS: (SchemeCategory | "all")[] = [
 
 export default function YojnaCheckerApp() {
   const [lang, setLang] = useState<Lang>("gu");
-  const [schemes, setSchemes] = useState<Scheme[]>(SCHEMES);
+  const [schemes, setSchemes] = useState<Scheme[]>(() =>
+    SCHEMES.filter((s) => isSchemeCurrentlyActive(s))
+  );
   const [guides, setGuides] =
     useState<CertificateGuideItem[]>(CERTIFICATE_GUIDES);
   const [dataSource, setDataSource] = useState<DataSource>("local");

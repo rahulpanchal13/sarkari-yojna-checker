@@ -5,6 +5,20 @@ import { Scheme } from "./types";
 
 export type DataSource = "supabase" | "local";
 
+export function getTodayISO(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function isSchemeCurrentlyActive(
+  scheme: Scheme,
+  todayISO: string = getTodayISO()
+): boolean {
+  const { startDateISO, lastDateISO } = scheme.deadline;
+  if (startDateISO && todayISO < startDateISO) return false;
+  if (lastDateISO && todayISO > lastDateISO) return false;
+  return true;
+}
+
 interface SchemeRow {
   id: string;
   slug: string;
@@ -109,7 +123,10 @@ export async function fetchSchemes(): Promise<{
 }> {
   const supabase = getSupabaseClient();
   if (!supabase) {
-    return { schemes: SCHEMES, source: "local" };
+    return {
+      schemes: SCHEMES.filter((s) => isSchemeCurrentlyActive(s)),
+      source: "local",
+    };
   }
 
   try {
@@ -120,15 +137,23 @@ export async function fetchSchemes(): Promise<{
       .order("sort_order", { ascending: true });
 
     if (error || !data || data.length === 0) {
-      return { schemes: SCHEMES, source: "local" };
+      return {
+        schemes: SCHEMES.filter((s) => isSchemeCurrentlyActive(s)),
+        source: "local",
+      };
     }
 
     return {
-      schemes: (data as SchemeRow[]).map(mapRowToScheme),
+      schemes: (data as SchemeRow[])
+        .map(mapRowToScheme)
+        .filter((s) => isSchemeCurrentlyActive(s)),
       source: "supabase",
     };
   } catch {
-    return { schemes: SCHEMES, source: "local" };
+    return {
+      schemes: SCHEMES.filter((s) => isSchemeCurrentlyActive(s)),
+      source: "local",
+    };
   }
 }
 

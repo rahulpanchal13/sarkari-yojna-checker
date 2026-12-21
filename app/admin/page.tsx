@@ -20,6 +20,7 @@ import {
   adminFetchAllSchemes,
   adminUpsertGuide,
   adminUpsertScheme,
+  isSchemeCurrentlyActive,
   seedDefaultDataToSupabase,
 } from "@/lib/data-service";
 import { DOCUMENTS_CATALOG } from "@/lib/schemes";
@@ -82,6 +83,8 @@ export default function AdminPage() {
   const [sMaxIncome, setSMaxIncome] = useState("250000");
   const [sDeadlineType, setSDeadlineType] = useState<DeadlineType>("ongoing");
   const [sDeadlineLabel, setSDeadlineLabel] = useState("Open Year-Round");
+  const [sStartDateISO, setSStartDateISO] = useState("");
+  const [sLastDateISO, setSLastDateISO] = useState("");
   const [sPortalName, setSPortalName] = useState("digitalgujarat.gov.in");
   const [sPortalUrl, setSPortalUrl] = useState(
     "https://www.digitalgujarat.gov.in/"
@@ -247,6 +250,8 @@ export default function AdminPage() {
           hi: sDeadlineLabel,
           en: sDeadlineLabel,
         },
+        ...(sStartDateISO ? { startDateISO: sStartDateISO } : {}),
+        ...(sLastDateISO ? { lastDateISO: sLastDateISO } : {}),
       },
     };
 
@@ -654,6 +659,26 @@ export default function AdminPage() {
                       value={sDeadlineLabel}
                       onChange={(e) => setSDeadlineLabel(e.target.value)}
                     />
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                        Auto-Start Date (Optional)
+                      </label>
+                      <Input
+                        type="date"
+                        value={sStartDateISO}
+                        onChange={(e) => setSStartDateISO(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                        Auto-Expire Last Date (Optional)
+                      </label>
+                      <Input
+                        type="date"
+                        value={sLastDateISO}
+                        onChange={(e) => setSLastDateISO(e.target.value)}
+                      />
+                    </div>
                     <Input
                       placeholder="Portal Name (e.g. pmkisan.gov.in)"
                       value={sPortalName}
@@ -801,6 +826,11 @@ export default function AdminPage() {
                           </span>
                           <Badge variant="secondary">{s.category}</Badge>
                           <Badge variant="outline">{s.deadline.type}</Badge>
+                          {!isSchemeCurrentlyActive(s) && (
+                            <Badge variant="destructive">
+                              Auto-Hidden (Outside Dates)
+                            </Badge>
+                          )}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
                           {s.applyPortalName} • {s.benefit.en}
