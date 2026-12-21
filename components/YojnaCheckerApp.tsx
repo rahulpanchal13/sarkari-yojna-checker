@@ -337,7 +337,7 @@ export default function YojnaCheckerApp() {
 
           {/* Scheme Cards Grid */}
           {filteredSchemes.length > 0 ? (
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid items-start gap-5 lg:grid-cols-2">
               {filteredSchemes.map(({ scheme, eligibility }) => (
                 <SchemeCard
                   key={scheme.id}
