@@ -206,28 +206,44 @@ export default function YojnaCheckerApp() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-6 sm:py-10">
-        {/* Clean Editorial Header */}
-        <section className="border-b border-border pb-6 pt-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            <span className="inline-block h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400" />
-            {t.heroBadge}
-          </div>
+        {/* Hero Card matching sections below */}
+        <Card className="py-0 shadow-sm">
+          <CardContent className="p-6 sm:p-8">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 rounded-md border border-border bg-muted/50 px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+                  <span className="inline-block h-2 w-2 rounded-full bg-amber-600 dark:bg-amber-400" />
+                  {t.heroBadge}
+                </div>
 
-          <h1 className="mt-3 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
-            {t.heroTitle}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {t.heroSubtitle}
-          </p>
+                <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+                  {t.heroTitle}
+                </h1>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {t.heroSubtitle}
+                </p>
+              </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm">
-            <span>{t.statSchemes}</span>
-            <span aria-hidden="true" className="text-border">•</span>
-            <span>{t.statLanguages}</span>
-            <span aria-hidden="true" className="text-border">•</span>
-            <span>{t.statFree}</span>
-          </div>
-        </section>
+              <div className="grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-3 lg:w-80 lg:grid-cols-1">
+                <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">
+                  <div className="text-sm font-bold text-foreground">
+                    {t.statSchemes}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">
+                  <div className="text-sm font-bold text-foreground">
+                    {t.statLanguages}
+                  </div>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">
+                  <div className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
+                    {t.statFree}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Urgent Deadline Alerts */}
         <UrgentAlertsBanner

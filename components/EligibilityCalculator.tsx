@@ -195,7 +195,7 @@ export default function EligibilityCalculator({
                 onValueChange={(val) => update("state", val as StateCode)}
               >
                 <SelectTrigger className="w-full cursor-pointer">
-                  <SelectValue />
+                  <SelectValue>{t.states[profile.state]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {STATES.map((st) => (
