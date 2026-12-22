@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync-schemes": "node scripts/sync-schemes.mjs"
+    "sync-schemes": "node scripts/sync-schemes.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
